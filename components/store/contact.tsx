@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { sendMessage } from "@/app/contact-actions";
 import { Wordmark } from "./wordmark";
 
-const field = "h-12 rounded-xl bg-white px-4";
+const field = "h-12 rounded-xl bg-card px-4";
 
 export function Contact() {
   const [pending, startTransition] = useTransition();
@@ -48,7 +48,7 @@ export function Contact() {
           </label>
           <label className="grid gap-1.5 text-sm font-medium">
             Message
-            <Textarea className="min-h-32 rounded-xl bg-white px-4 py-3" name="message" maxLength={4000} required />
+            <Textarea className="min-h-32 rounded-xl bg-card px-4 py-3" name="message" maxLength={4000} required />
           </label>
           {/* Hidden from people. Bots that fill every field give themselves away. */}
           <input name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px]" />

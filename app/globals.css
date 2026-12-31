@@ -1,12 +1,16 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
+  color-scheme: light;
   --radius: 0.75rem;
   --sage: #c1d7c7;
   --mint: #e6f5ec;
   --forest: #233a2b;
   --lime: #c3f28c;
+  --page: var(--sage);
   --background: var(--mint);
   --foreground: var(--forest);
   --card: #ffffff;
@@ -27,7 +31,30 @@
   --ring: #4f7a5c;
 }
 
+/* Dark mode. The brand colors (sage, mint, forest, lime) stay the same; only their roles change. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d1510;
+  --background: #17221b;
+  --foreground: var(--mint);
+  --card: #233229;
+  --card-foreground: var(--mint);
+  --popover: #233229;
+  --popover-foreground: var(--mint);
+  --primary: var(--mint);
+  --primary-foreground: var(--forest);
+  --muted: #2b3c31;
+  --muted-foreground: #a6beaf;
+  --accent: #34493b;
+  --accent-foreground: var(--mint);
+  --destructive: #f97066;
+  --border: #34473b;
+  --input: #4d6655;
+  --ring: #8fc29f;
+}
+
 @theme inline {
+  --color-page: var(--page);
   --color-sage: var(--sage);
   --color-mint: var(--mint);
   --color-forest: var(--forest);
@@ -65,7 +92,7 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-sage text-foreground font-sans;
+    @apply bg-page text-foreground font-sans;
   }
   button:not(:disabled) {
     cursor: pointer;
@@ -90,5 +117,5 @@
 }
 
 @utility frame {
-  @apply mx-auto w-full max-w-[1520px] rounded-[1.75rem] bg-mint;
+  @apply mx-auto w-full max-w-[1520px] rounded-[1.75rem] bg-background;
 }

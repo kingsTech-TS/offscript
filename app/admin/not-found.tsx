@@ -12,7 +12,7 @@ export default function AdminNotFound() {
         <Button asChild className="rounded-full">
           <Link href="/admin/products">Go to products</Link>
         </Button>
-        <Button asChild variant="outline" className="rounded-full bg-white">
+        <Button asChild variant="outline" className="rounded-full bg-card">
           <Link href="/admin">Go to overview</Link>
         </Button>
       </div>

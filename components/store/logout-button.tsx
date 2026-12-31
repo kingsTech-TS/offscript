@@ -18,7 +18,7 @@ export function LogoutButton() {
     router.refresh();
   };
   return (
-    <Button variant="outline" size="lg" className="rounded-full bg-white" onClick={logOut}>
+    <Button variant="outline" size="lg" className="rounded-full bg-card" onClick={logOut}>
       <LogOut /> Log out
     </Button>
   );

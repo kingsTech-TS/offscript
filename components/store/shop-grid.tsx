@@ -37,7 +37,7 @@ export async function ShopGrid() {
                 )}
               />
             </Link>
-            <WishlistButton product={product} className="absolute top-3 right-3 bg-white" />
+            <WishlistButton product={product} className="absolute top-3 right-3 bg-card" />
             <div className="mt-3 flex items-start justify-between gap-2">
               <div>
                 <h3 className="font-bold">{product.name}</h3>

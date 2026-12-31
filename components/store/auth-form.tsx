@@ -13,7 +13,7 @@ const copy = {
   signup: { submit: "Create account", ask: "Already have an account?", other: "Log in", href: "/login" },
 };
 
-const field = "h-12 rounded-xl bg-white px-4";
+const field = "h-12 rounded-xl bg-card px-4";
 
 export function AuthForm({ mode, next }: { mode: keyof typeof copy; next: string }) {
   const router = useRouter();

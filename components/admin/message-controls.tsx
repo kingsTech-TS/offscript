@@ -21,7 +21,7 @@ export function MessageControls({ id, email, read }: { id: string; email: string
           <Reply /> Reply by email
         </a>
       </Button>
-      <Button size="sm" variant="outline" disabled={pending} className="rounded-full bg-white" onClick={() => mark(!read)}>
+      <Button size="sm" variant="outline" disabled={pending} className="rounded-full bg-card" onClick={() => mark(!read)}>
         {read ? <MailOpen /> : <MailCheck />} {read ? "Mark as unread" : "Mark as read"}
       </Button>
       <ConfirmDelete

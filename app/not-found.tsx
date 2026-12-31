@@ -18,7 +18,7 @@ export default function NotFound() {
         <Button asChild size="lg" className="rounded-full px-6">
           <Link href="/#products">Shop beanies</Link>
         </Button>
-        <Button asChild size="lg" variant="outline" className="rounded-full bg-white px-6">
+        <Button asChild size="lg" variant="outline" className="rounded-full bg-card px-6">
           <Link href="/">Go to the home page</Link>
         </Button>
       </div>

@@ -16,7 +16,7 @@ async function Products() {
   const products = await listProducts();
   if (!products.length) return <Empty>No products yet. Add your first beanie.</Empty>;
   return (
-    <div className="rounded-2xl bg-white p-2">
+    <div className="rounded-2xl bg-card p-2">
       <Table>
         <TableHeader>
           <TableRow>

@@ -5,7 +5,7 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="frame mt-4 grid scroll-mt-4 overflow-hidden bg-forest text-primary-foreground lg:mt-5 lg:grid-cols-2"
+      className="frame mt-4 grid scroll-mt-4 overflow-hidden bg-forest text-mint lg:mt-5 lg:grid-cols-2"
     >
       <div className="self-center px-5 py-12 lg:py-24 lg:pl-[8.2%]">
         <h2 id="about-title" className="type-wide text-4xl leading-none text-balance lg:text-6xl">

@@ -19,11 +19,11 @@ import { setQuantity, useStore } from "@/lib/store";
 import { AddToCartButton, WishlistButton } from "./product-actions";
 import { useProducts } from "./products-provider";
 
-const round = "rounded-full bg-white hover:bg-lime";
+const round = "rounded-full bg-card hover:bg-lime hover:text-forest";
 
 function Row({ product, children }: { product: Product; children: React.ReactNode }) {
   return (
-    <li className="flex items-center gap-4 rounded-xl bg-white p-3">
+    <li className="flex items-center gap-4 rounded-xl bg-card p-3">
       <SheetClose asChild>
         <Link href={`/products/${product.slug}`} className="shrink-0">
           <Image
@@ -53,7 +53,7 @@ export function CartSheet() {
   return (
     <Sheet>
       <SheetTrigger className="group flex items-center gap-2 rounded-full text-sm font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring">
-        <span className="relative grid size-9 place-items-center rounded-full bg-white transition-colors group-hover:bg-lime">
+        <span className="relative grid size-9 place-items-center rounded-full bg-card transition-colors group-hover:bg-lime group-hover:text-forest">
           <ShoppingBag className="size-4" />
           {count > 0 && (
             <span className="absolute top-2 right-2 size-2 rounded-full bg-orange-500" />

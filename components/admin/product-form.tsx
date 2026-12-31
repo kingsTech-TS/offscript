@@ -36,7 +36,7 @@ function ImageField({ name, label, hint, current, required }: { name: string; la
   return (
     <label className="grid content-start gap-1.5 text-sm font-medium">
       {label}
-      <span className="relative grid h-56 cursor-pointer place-items-center overflow-hidden rounded-xl border border-input bg-white has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50">
+      <span className="relative grid h-56 cursor-pointer place-items-center overflow-hidden rounded-xl border border-input bg-card has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50">
         {source ? (
           // eslint-disable-next-line @next/next/no-img-element -- local previews can't go through the image optimizer
           <img src={source} alt="" className="absolute inset-0 size-full object-contain p-2" />
@@ -60,7 +60,7 @@ function ImageField({ name, label, hint, current, required }: { name: string; la
   );
 }
 
-const field = "h-11 rounded-xl bg-white px-4";
+const field = "h-11 rounded-xl bg-card px-4";
 
 export function ProductForm({ product }: { product?: Product }) {
   const router = useRouter();
@@ -106,7 +106,7 @@ export function ProductForm({ product }: { product?: Product }) {
       </div>
       <label className="grid gap-1.5 text-sm font-medium">
         Description
-        <Textarea className="min-h-24 rounded-xl bg-white px-4 py-3" name="description" defaultValue={product?.description} maxLength={600} required />
+        <Textarea className="min-h-24 rounded-xl bg-card px-4 py-3" name="description" defaultValue={product?.description} maxLength={600} required />
       </label>
       <div className="grid gap-5 sm:grid-cols-2">
         <ImageField name="photo" label="Photo" hint="Someone wearing it works best." current={product?.photo} required={!product} />

@@ -5,6 +5,7 @@ import {
   animate,
   motion,
   useInView,
+  useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -40,7 +41,8 @@ function Letter({
   });
   const pull = useSpring(target, { stiffness: 260, damping: 18 });
   const scaleY = useTransform(pull, [0, 1], [1, 1.45]);
-  const color = useTransform(pull, [0, 1], ["#233a2b", "#62bd38"]);
+  const green = useTransform(pull, [0, 1], [0, 100]);
+  const color = useMotionTemplate`color-mix(in srgb, #62bd38 ${green}%, var(--foreground))`;
 
   return (
     <span ref={ref} className="block">

@@ -47,7 +47,7 @@ export function CheckoutSummary({ email }: { email: string }) {
     <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
       <ul className="space-y-3">
         {lines.map((product) => (
-          <li key={product.slug} className="flex items-center gap-4 rounded-2xl bg-white p-4">
+          <li key={product.slug} className="flex items-center gap-4 rounded-2xl bg-card p-4">
             <Image {...product.image} alt="" sizes="96px" className="size-20 object-contain" />
             <div className="min-w-0 flex-1">
               <p className="font-bold">{product.name}</p>
@@ -57,7 +57,7 @@ export function CheckoutSummary({ email }: { email: string }) {
           </li>
         ))}
       </ul>
-      <div className="rounded-2xl bg-white p-6">
+      <div className="rounded-2xl bg-card p-6">
         <p className="text-sm text-muted-foreground">Ordering as</p>
         <p className="font-medium break-all">{email}</p>
         <p className="mt-6 flex justify-between text-lg font-bold">

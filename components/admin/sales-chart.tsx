@@ -46,7 +46,7 @@ export function SalesChart({ days }: { days: Day[] }) {
         {ticks.map((tick) => (
           <div key={tick} className="absolute right-0 left-0 flex -translate-y-1/2 items-center gap-2" style={{ top: `${(1 - tick / top) * 88 + 4}%` }}>
             <span className="w-10 text-right text-xs text-muted-foreground tabular-nums">{tick.toLocaleString("en-US")}</span>
-            <span className="h-px flex-1 bg-[#e4ebe6]" />
+            <span className="h-px flex-1 bg-[#e4ebe6] dark:bg-border" />
           </div>
         ))}
         <div className="absolute top-[4%] right-0 bottom-[8%] left-12 flex">
@@ -58,7 +58,7 @@ export function SalesChart({ days }: { days: Day[] }) {
               className="flex h-full flex-1 items-end justify-center px-px"
             >
               <div
-                className={cn("w-full max-w-6 rounded-t bg-[#3f9130] transition-opacity", active !== null && active !== index && "opacity-50")}
+                className={cn("w-full max-w-6 rounded-t bg-[#3f9130] dark:bg-[#58ad47] transition-opacity", active !== null && active !== index && "opacity-50")}
                 style={{ height: `${(sales / top) * 100}%`, minHeight: sales ? 2 : 0 }}
               />
             </div>
@@ -66,7 +66,7 @@ export function SalesChart({ days }: { days: Day[] }) {
           {day && active !== null && (
             <div
               role="status"
-              className="pointer-events-none absolute top-0 z-10 rounded-lg border bg-white px-3 py-2 text-xs whitespace-nowrap shadow-md"
+              className="pointer-events-none absolute top-0 z-10 rounded-lg border bg-card px-3 py-2 text-xs whitespace-nowrap shadow-md"
               style={
                 active < days.length / 2
                   ? { left: `${((active + 1) / days.length) * 100}%` }
@@ -92,7 +92,7 @@ export function SalesChart({ days }: { days: Day[] }) {
         <summary className="w-fit cursor-pointer font-medium">Show as a table</summary>
         <div className="mt-3 max-h-64 overflow-y-auto">
           <table className="w-full text-left tabular-nums">
-            <thead className="sticky top-0 bg-white">
+            <thead className="sticky top-0 bg-card">
               <tr>
                 <th className="py-1 font-medium">Day</th>
                 <th className="py-1 text-right font-medium">Orders</th>

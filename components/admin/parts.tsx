@@ -15,7 +15,7 @@ export function Loading() {
 }
 
 export function Empty({ children }: { children: React.ReactNode }) {
-  return <p className="rounded-2xl bg-white p-8 text-center text-muted-foreground">{children}</p>;
+  return <p className="rounded-2xl bg-card p-8 text-center text-muted-foreground">{children}</p>;
 }
 
 export const formatDate = (date: Date) =>
@@ -32,7 +32,7 @@ export function Pager({ page, total, size, href }: { page: number; total: number
   return (
     <nav aria-label="Pages" className="mt-5 flex items-center gap-3 text-sm">
       {page > 1 && (
-        <Button asChild variant="outline" size="sm" className="rounded-full bg-white">
+        <Button asChild variant="outline" size="sm" className="rounded-full bg-card">
           <Link href={href(page - 1)}>Newer</Link>
         </Button>
       )}
@@ -40,7 +40,7 @@ export function Pager({ page, total, size, href }: { page: number; total: number
         Page {page} of {pages}
       </span>
       {page < pages && (
-        <Button asChild variant="outline" size="sm" className="rounded-full bg-white">
+        <Button asChild variant="outline" size="sm" className="rounded-full bg-card">
           <Link href={href(page + 1)}>Older</Link>
         </Button>
       )}

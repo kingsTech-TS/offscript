@@ -45,9 +45,9 @@ async function ProductDetails({ params }: Pick<PageProps<"/products/[slug]">, "p
         <p className="mt-4 max-w-md text-lg text-muted-foreground">{product.description}</p>
         <div className="mt-8 flex items-center gap-3">
           <AddToCartButton product={product} className="h-12 px-8" />
-          <WishlistButton product={product} className="size-12 bg-white" />
+          <WishlistButton product={product} className="size-12 bg-card" />
         </div>
-        <div className="mt-10 grid h-64 w-full max-w-md place-items-center rounded-2xl bg-white p-6">
+        <div className="mt-10 grid h-64 w-full max-w-md place-items-center rounded-2xl bg-card p-6">
           <Image {...product.image} alt={`${product.name} on its own`} sizes="400px" className="h-52 w-auto object-contain" />
         </div>
       </div>

@@ -3,7 +3,7 @@ import { formatPrice } from "@/lib/products";
 
 export function OrderCard({ order }: { order: Order }) {
   return (
-    <div className="rounded-2xl bg-white p-5">
+    <div className="rounded-2xl bg-card p-5">
       <ul className="space-y-1">
         {order.lines.map((line) => (
           <li key={line.slug} className="flex justify-between gap-4">

@@ -31,7 +31,7 @@ export function Featured() {
           <ArrowUpRight className="size-4" />
         </Link>
       </div>
-      <ClickSpark sparkColor={["#7ed348", "#233a2b"]} sparkCount={10}>
+      <ClickSpark sparkColor={["#7ed348", "#4f9a3a"]} sparkCount={10}>
         <ul className="-mx-5 flex snap-x scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:p-0">
           {featured.map((product, index) => (
             <motion.li

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChartNoAxesColumn, Mail, ReceiptText, Shirt, Store } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -13,7 +14,7 @@ const links = [
 ];
 
 const item =
-  "flex shrink-0 items-center gap-2.5 rounded-full px-4 py-2.5 text-sm font-medium outline-none transition-colors hover:bg-white focus-visible:ring-[3px] focus-visible:ring-ring";
+  "flex shrink-0 items-center gap-2.5 rounded-full px-4 py-2.5 text-sm font-medium outline-none transition-colors hover:bg-card focus-visible:ring-[3px] focus-visible:ring-ring";
 
 export function AdminNav({ unread }: { unread: number }) {
   const path = usePathname();
@@ -26,7 +27,7 @@ export function AdminNav({ unread }: { unread: number }) {
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={cn(item, active && "bg-forest text-primary-foreground hover:bg-forest")}
+            className={cn(item, active && "bg-primary text-primary-foreground hover:bg-primary")}
           >
             <Icon className="size-4" /> {label}
             {label === "Messages" && unread > 0 && (
@@ -41,6 +42,7 @@ export function AdminNav({ unread }: { unread: number }) {
       <Link href="/" className={item}>
         <Store className="size-4" /> View store
       </Link>
+      <ThemeToggle labelled className={item} />
     </nav>
   );
 }

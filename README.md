@@ -8,6 +8,7 @@ An online store for statement beanies, with customer accounts, Paystack checkout
 - **Accounts:** customers sign up and log in. Only logged-in customers can pay.
 - **Checkout:** payment on Paystack's hosted page. The server sets the total and confirms each payment with Paystack.
 - **Dashboard:** sales overview, products, orders and contact messages at `/admin`.
+- **Dark mode:** follows the visitor's device until they pick light or dark themselves.
 
 ## Built with
 

@@ -14,6 +14,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 import { CartSheet, WishlistSheet } from "./bag-sheets";
 
@@ -43,7 +44,7 @@ export function SiteHeader({ active = "Home" }: { active?: string }) {
         OFFSCRIPT
       </Link>
 
-      <nav aria-label="Main" className="hidden rounded-full bg-white p-1 lg:block">
+      <nav aria-label="Main" className="hidden rounded-full bg-card p-1 lg:block">
         <ul className="flex">
           {links.map(({ label, href }) => (
             <li key={label}>
@@ -52,7 +53,7 @@ export function SiteHeader({ active = "Home" }: { active?: string }) {
                 aria-current={label === active ? "page" : undefined}
                 className={cn(
                   "block rounded-full px-4 py-2 text-sm font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring",
-                  label === active && "bg-forest text-primary-foreground",
+                  label === active && "bg-primary text-primary-foreground",
                 )}
               >
                 <LetterSwapForward label={label} staggerDuration={0.02} />
@@ -69,15 +70,16 @@ export function SiteHeader({ active = "Home" }: { active?: string }) {
           variant="ghost"
           size="icon"
           asChild
-          className="hidden rounded-full bg-white hover:bg-lime sm:inline-flex"
+          className="hidden rounded-full bg-card hover:bg-lime hover:text-forest sm:inline-flex"
         >
           <Link href="/account" aria-label="Account">
             <UserRound />
           </Link>
         </Button>
+        <ThemeToggle className="hidden size-9 place-items-center rounded-full bg-card outline-none transition-colors hover:bg-lime hover:text-forest focus-visible:ring-[3px] focus-visible:ring-ring sm:grid" />
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" aria-label="Open menu" className="rounded-full bg-white lg:hidden">
+            <Button variant="ghost" size="icon" aria-label="Open menu" className="rounded-full bg-card lg:hidden">
               <Menu />
             </Button>
           </SheetTrigger>
@@ -103,6 +105,10 @@ export function SiteHeader({ active = "Home" }: { active?: string }) {
                 </Link>
               ))}
             </nav>
+            <ThemeToggle
+              labelled
+              className="mx-4 flex w-fit items-center gap-2.5 rounded-full bg-card px-4 py-2.5 text-sm font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+            />
           </SheetContent>
         </Sheet>
       </div>

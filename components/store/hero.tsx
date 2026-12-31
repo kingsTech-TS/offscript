@@ -76,7 +76,7 @@ export function Hero() {
       </div>
 
       <div className="relative z-10 mx-auto mt-10 max-w-[19rem] text-center lg:absolute lg:bottom-[9%] lg:left-[4.1%] lg:m-0">
-        <dl className="mx-auto flex w-fit divide-x divide-forest rounded-xl bg-lime py-3">
+        <dl className="mx-auto flex w-fit divide-x divide-forest rounded-xl bg-lime py-3 text-forest">
           {stats.map(({ value, suffix, label }) => (
             <div key={label} className="flex w-32 flex-col-reverse px-3">
               <dt className="text-xs leading-tight">{label}</dt>

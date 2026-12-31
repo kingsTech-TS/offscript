@@ -19,7 +19,7 @@ export default async function ProductNotFound() {
           <li key={slug}>
             <Link
               href={`/products/${slug}`}
-              className="group block rounded-2xl bg-white p-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+              className="group block rounded-2xl bg-card p-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
             >
               <span className="flex h-36 items-center justify-center lg:h-44">
                 <Image

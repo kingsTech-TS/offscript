@@ -32,14 +32,14 @@ async function Orders({ searchParams }: Pick<PageProps<"/admin/orders">, "search
             key={label}
             href={href(value)}
             aria-current={value === status ? "true" : undefined}
-            className={cn("rounded-full px-4 py-2 text-sm font-medium hover:bg-white", value === status && "bg-white")}
+            className={cn("rounded-full px-4 py-2 text-sm font-medium hover:bg-card", value === status && "bg-card")}
           >
             {label}
           </Link>
         ))}
       </nav>
       {items.length ? (
-        <div className="rounded-2xl bg-white p-2">
+        <div className="rounded-2xl bg-card p-2">
           <Table>
             <TableHeader>
               <TableRow>
@@ -73,7 +73,7 @@ async function Orders({ searchParams }: Pick<PageProps<"/admin/orders">, "search
                     <span
                       className={cn(
                         "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium",
-                        order.status === "paid" ? "bg-lime" : "bg-muted text-muted-foreground",
+                        order.status === "paid" ? "bg-lime text-forest" : "bg-muted text-muted-foreground",
                       )}
                     >
                       {order.status === "paid" ? <CircleCheck className="size-3.5" /> : <Clock className="size-3.5" />}

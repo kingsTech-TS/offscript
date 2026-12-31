@@ -19,7 +19,7 @@ async function Form({ mode, searchParams }: Pick<Props, "mode" | "searchParams">
   return (
     <>
       {next === "/checkout" && (
-        <p className="mt-6 rounded-xl bg-lime px-4 py-3 text-sm font-medium">
+        <p className="mt-6 rounded-xl bg-lime text-forest px-4 py-3 text-sm font-medium">
           You need an account to check out. Your cart is saved.
         </p>
       )}

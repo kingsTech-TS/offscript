@@ -12,9 +12,9 @@ function Stat({ label, value, href }: { label: string; value: string; href?: str
       <p className="mt-1 text-2xl font-semibold">{value}</p>
     </>
   );
-  const box = "block rounded-2xl bg-white p-5";
+  const box = "block rounded-2xl bg-card p-5";
   return href ? (
-    <Link href={href} className={`${box} outline-none hover:bg-lime/40 focus-visible:ring-[3px] focus-visible:ring-ring`}>
+    <Link href={href} className={`${box} outline-none hover:bg-lime/40 dark:hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring`}>
       {content}
     </Link>
   ) : (
@@ -32,13 +32,13 @@ async function Overview() {
         <Stat label="Customer accounts" value={customers.toLocaleString("en-US")} />
         <Stat label="Unread messages" value={unread.toLocaleString("en-US")} href="/admin/messages" />
       </div>
-      <section className="rounded-2xl bg-white p-5">
+      <section className="rounded-2xl bg-card p-5">
         <h2 className="font-bold">Sales per day</h2>
         <p className="mb-5 text-sm text-muted-foreground">Paid orders in USD over the last 30 days, by UTC date</p>
         <SalesChart days={days} />
       </section>
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1.4fr_1fr]">
-        <section className="rounded-2xl bg-white p-5">
+        <section className="rounded-2xl bg-card p-5">
           <h2 className="mb-3 font-bold">Latest paid orders</h2>
           {recent.length ? (
             <ul className="divide-y">
@@ -56,7 +56,7 @@ async function Overview() {
             <p className="text-sm text-muted-foreground">No paid orders yet.</p>
           )}
         </section>
-        <section className="rounded-2xl bg-white p-5">
+        <section className="rounded-2xl bg-card p-5">
           <h2 className="mb-3 font-bold">Best sellers, last 30 days</h2>
           {best.length ? (
             <ol className="divide-y">
