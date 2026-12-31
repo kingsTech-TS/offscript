@@ -13,6 +13,15 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  {
+    // Vendored from Fancy Components and React Bits; kept close to upstream.
+    files: ["components/fancy/**", "components/{CountUp,Magnet,ClickSpark}.tsx"],
+    rules: {
+      "react-hooks/refs": "off",
+      "react-hooks/static-components": "off",
+      "react-hooks/exhaustive-deps": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;
