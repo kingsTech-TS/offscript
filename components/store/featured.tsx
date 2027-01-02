@@ -8,7 +8,7 @@ import ClickSpark from "@/components/ClickSpark";
 import ComesInGoesOutUnderline from "@/components/fancy/text/underline-comes-in-goes-out";
 import { Badge } from "@/components/ui/badge";
 import { formatPrice, MAX_FEATURED } from "@/lib/products";
-import { AddToCartButton, WishlistButton } from "./product-actions";
+import { AddToCartButton, StockNote, WishlistButton } from "./product-actions";
 import { useProducts } from "./products-provider";
 
 export function Featured() {
@@ -58,6 +58,7 @@ export function Featured() {
                   className="h-32 w-auto max-w-[88%] object-contain transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:-rotate-6 group-hover:scale-105"
                 />
               </Link>
+              <StockNote product={product} className="pointer-events-none absolute bottom-12 left-1/2 -translate-x-1/2" />
               <div className="relative mt-2 flex h-8 items-center justify-center">
                 <p className="font-bold tabular-nums">{formatPrice(product.price)}</p>
                 <AddToCartButton product={product} compact className="absolute right-0 z-10" />

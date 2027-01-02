@@ -1,7 +1,7 @@
-import type { Product } from "./products";
+import type { StockedProduct } from "./products";
 
 /** The first drop. Used until products are saved from the dashboard. */
-const drop: Omit<Product, "featured" | "visible">[] = [
+const drop: Omit<StockedProduct, "featured" | "visible" | "stock">[] = [
   {
     slug: "varsity-slouch",
     name: "Varsity Slouch",
@@ -67,8 +67,9 @@ const drop: Omit<Product, "featured" | "visible">[] = [
   },
 ];
 
-export const defaultProducts: Product[] = drop.map((product, index) => ({
+export const defaultProducts: StockedProduct[] = drop.map((product, index) => ({
   ...product,
   featured: index < 5,
   visible: true,
+  stock: null,
 }));

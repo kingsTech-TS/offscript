@@ -10,7 +10,19 @@ export type Product = {
   photoAlt: string;
   featured: boolean;
   visible: boolean;
+  /** How many remain. Only set at LOW_STOCK or fewer, because everything here reaches the browser. */
+  left?: number;
 };
+
+/** The full record. Keep it on the server and in the dashboard. */
+export type StockedProduct = Omit<Product, "left"> & {
+  /** null means the quantity isn't tracked, so it never sells out. */
+  stock: number | null;
+};
+
+/** Customers see the quantity from here down. */
+export const LOW_STOCK = 10;
+export const MAX_STOCK = 1_000_000;
 
 export const MAX_FEATURED = 5;
 

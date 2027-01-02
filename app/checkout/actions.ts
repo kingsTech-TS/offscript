@@ -1,9 +1,11 @@
 "use server";
 
+import { updateTag } from "next/cache";
 import { getCurrentUser } from "@/lib/auth";
-import { createOrder, deleteOrder } from "@/lib/orders";
+import { createOrder, deleteOrder, getOrder } from "@/lib/orders";
 import { initializeTransaction } from "@/lib/paystack";
-import { readProducts } from "@/lib/catalog";
+import { PRODUCTS_TAG, readProducts } from "@/lib/catalog";
+import { LOW_STOCK } from "@/lib/products";
 
 type Result = { login: true } | { error: string } | { url: string };
 
@@ -25,6 +27,16 @@ export async function startPayment(cart: Record<string, number>): Promise<Result
   if (items.some(({ quantity }) => !Number.isInteger(quantity) || quantity < 1 || quantity > 99)) {
     return { error: "Check the quantities in your cart." };
   }
+  for (const { product: { name, stock }, quantity } of items) {
+    if (stock === null || quantity <= stock) continue;
+    updateTag(PRODUCTS_TAG);
+    if (stock === 0) return { error: `${name} is sold out. Remove it from your cart to continue.` };
+    return {
+      error: stock <= LOW_STOCK
+        ? `Only ${stock} ${name} left. Lower the quantity in your cart.`
+        : `We don't have that many ${name}. Lower the quantity in your cart.`,
+    };
+  }
 
   const site = process.env.BETTER_AUTH_URL || "http://localhost:3000";
   const order = await createOrder(user, items);
@@ -43,4 +55,11 @@ export async function startPayment(cart: Record<string, number>): Promise<Result
     await deleteOrder(order._id);
     return { error: "We couldn't reach Paystack. You haven't been charged. Try again." };
   }
+}
+
+/** Shows the new quantities in the store. A page can't clear the cache while it renders, so the receipt calls this. */
+export async function refreshStock(orderId: string) {
+  const user = await getCurrentUser();
+  const order = user && (await getOrder(String(orderId), user.id));
+  if (order?.status === "paid") updateTag(PRODUCTS_TAG);
 }

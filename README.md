@@ -5,6 +5,7 @@ An online store for statement beanies, with customer accounts, Paystack checkout
 ## Features
 
 - **Storefront:** animated home page, product pages, cart and wishlist.
+- **Stock:** each paid order lowers the quantity set in the dashboard. Customers see it at 10 or fewer, then "Sold out".
 - **Accounts:** customers sign up and log in. Only logged-in customers can pay.
 - **Checkout:** payment on Paystack's hosted page. The server sets the total and confirms each payment with Paystack.
 - **Dashboard:** sales overview, products, orders and contact messages at `/admin`.

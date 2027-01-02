@@ -1,6 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { getDb } from "./db";
+import { productsCollection } from "./catalog";
+import { getClient, getDb } from "./db";
 import { verifyTransaction } from "./paystack";
 import type { Product } from "./products";
 
@@ -65,6 +66,23 @@ export async function confirmOrder(id: string): Promise<"paid" | "pending" | "fa
     console.error(`Order ${id} was paid with a different amount or currency. Check it in Paystack.`);
     return "pending";
   }
-  await orders().updateOne({ _id: id, status: "pending" }, { $set: { status: "paid", paidAt: new Date() } });
+  // One transaction, so the stock goes down exactly once even if the page and the webhook arrive together.
+  await getClient().withSession((session) =>
+    session.withTransaction(async () => {
+      const { modifiedCount } = await orders().updateOne(
+        { _id: id, status: "pending" },
+        { $set: { status: "paid", paidAt: new Date() } },
+        { session },
+      );
+      if (!modifiedCount) return;
+      for (const { slug, quantity } of order.lines) {
+        await productsCollection().updateOne(
+          { _id: slug, stock: { $gte: 0 } },
+          [{ $set: { stock: { $max: [0, { $subtract: ["$stock", quantity] }] } } }],
+          { session },
+        );
+      }
+    }),
+  );
   return "paid";
 }

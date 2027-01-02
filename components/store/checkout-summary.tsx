@@ -10,6 +10,7 @@ import { startPayment } from "@/app/checkout/actions";
 import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/products";
 import { useStore } from "@/lib/store";
+import { StockNote } from "./product-actions";
 import { useProducts } from "./products-provider";
 
 export function CheckoutSummary({ email }: { email: string }) {
@@ -51,7 +52,9 @@ export function CheckoutSummary({ email }: { email: string }) {
             <Image {...product.image} alt="" sizes="96px" className="size-20 object-contain" />
             <div className="min-w-0 flex-1">
               <p className="font-bold">{product.name}</p>
-              <p className="text-sm text-muted-foreground">Quantity: {cart[product.slug]}</p>
+              <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                Quantity: {cart[product.slug]} <StockNote product={product} />
+              </p>
             </div>
             <p className="font-bold tabular-nums">{formatPrice(product.price * cart[product.slug])}</p>
           </li>

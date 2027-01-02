@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getProducts } from "@/lib/catalog";
 import { formatPrice } from "@/lib/products";
 import { cn } from "@/lib/utils";
-import { AddToCartButton, WishlistButton } from "./product-actions";
+import { AddToCartButton, StockNote, WishlistButton } from "./product-actions";
 
 export async function ShopGrid() {
   const products = await getProducts();
@@ -37,6 +37,7 @@ export async function ShopGrid() {
                 )}
               />
             </Link>
+            <StockNote product={product} className="pointer-events-none absolute top-3 left-3" />
             <WishlistButton product={product} className="absolute top-3 right-3 bg-card" />
             <div className="mt-3 flex items-start justify-between gap-2">
               <div>

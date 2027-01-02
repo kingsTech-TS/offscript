@@ -9,6 +9,22 @@ import { cn } from "@/lib/utils";
 
 type Props = { product: Product; className?: string };
 
+/** "Only 3 left" or "Sold out". Renders nothing while there's plenty. */
+export function StockNote({ product: { left }, className }: Props) {
+  if (left === undefined) return null;
+  return (
+    <span
+      className={cn(
+        "w-fit rounded-full px-2.5 py-1 text-xs font-bold whitespace-nowrap",
+        left ? "bg-lime text-forest" : "bg-primary text-primary-foreground",
+        className,
+      )}
+    >
+      {left ? `Only ${left} left` : "Sold out"}
+    </span>
+  );
+}
+
 export function WishlistButton({ product, className }: Props) {
   const saved = useStore().wishlist.includes(product.slug);
   return (
@@ -30,7 +46,13 @@ export function AddToCartButton({
   className,
   compact = false,
 }: Props & { compact?: boolean }) {
+  const inCart = useStore().cart[product.slug] ?? 0;
+  const soldOut = product.left === 0;
   const add = () => {
+    if (product.left !== undefined && inCart >= product.left) {
+      toast.error(`Only ${product.left} left, and ${product.left === 1 ? "it's" : "they're"} already in your cart`);
+      return;
+    }
     addToCart(product.slug);
     toast.success(`${product.name} is in your cart`);
   };
@@ -38,15 +60,16 @@ export function AddToCartButton({
     <Button
       variant="secondary"
       size="icon-sm"
-      aria-label={`Add ${product.name} to cart`}
+      aria-label={soldOut ? `${product.name} is sold out` : `Add ${product.name} to cart`}
+      disabled={soldOut}
       onClick={add}
       className={cn("rounded-full active:scale-90", className)}
     >
       <Plus />
     </Button>
   ) : (
-    <Button size="lg" onClick={add} className={cn("rounded-full", className)}>
-      <ShoppingBag /> Add to cart
+    <Button size="lg" disabled={soldOut} onClick={add} className={cn("rounded-full", className)}>
+      <ShoppingBag /> {soldOut ? "Sold out" : "Add to cart"}
     </Button>
   );
 }

@@ -1,3 +1,5 @@
+import { revalidateTag } from "next/cache";
+import { PRODUCTS_TAG } from "@/lib/catalog";
 import { confirmOrder } from "@/lib/orders";
 import { isPaystackSignature } from "@/lib/paystack";
 
@@ -10,7 +12,7 @@ export async function POST(request: Request) {
   const event = JSON.parse(rawBody) as { event?: string; data?: { reference?: unknown } };
   if (event.event === "charge.success" && typeof event.data?.reference === "string") {
     // If this throws, the 500 tells Paystack to send the event again.
-    await confirmOrder(event.data.reference);
+    if ((await confirmOrder(event.data.reference)) === "paid") revalidateTag(PRODUCTS_TAG, { expire: 0 });
   }
   return new Response("OK");
 }

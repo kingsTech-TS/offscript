@@ -7,7 +7,7 @@ import { requireAdmin } from "@/lib/auth";
 import { ensureSeeded, PRODUCTS_TAG, productsCollection } from "@/lib/catalog";
 import { deleteImages, ImageError, uploadImage } from "@/lib/cloudinary.mjs";
 import { messagesCollection } from "@/lib/messages";
-import { formatPrice, MAX_FEATURED, MAX_PRICE } from "@/lib/products";
+import { formatPrice, MAX_FEATURED, MAX_PRICE, MAX_STOCK } from "@/lib/products";
 
 type Result = { error?: string };
 
@@ -39,6 +39,8 @@ export async function saveProduct(slug: string | null, data: FormData): Promise<
   const description = text(data, "description");
   const photoAlt = text(data, "photoAlt");
   const price = Number(text(data, "price"));
+  const stockText = text(data, "stock");
+  const stock = stockText ? Number(stockText) : null;
   const featured = data.get("featured") === "on";
   const visible = data.get("visible") === "on";
   if (!name || name.length > 60) return { error: "Enter a name of up to 60 characters." };
@@ -46,6 +48,9 @@ export async function saveProduct(slug: string | null, data: FormData): Promise<
   if (!photoAlt || photoAlt.length > 200) return { error: "Describe the photo in up to 200 characters." };
   if (!(price >= 1 && price <= MAX_PRICE) || Math.abs(price * 100 - Math.round(price * 100)) > 1e-6) {
     return { error: `Enter a price from ${formatPrice(1)} to ${formatPrice(MAX_PRICE)}, with no more than two decimals.` };
+  }
+  if (stock !== null && !(Number.isInteger(stock) && stock >= 0 && stock <= MAX_STOCK)) {
+    return { error: `Enter a whole quantity from 0 to ${MAX_STOCK.toLocaleString("en-US")}, or leave it empty.` };
   }
 
   await ensureSeeded();
@@ -73,11 +78,14 @@ export async function saveProduct(slug: string | null, data: FormData): Promise<
     const fields = { name, description, photoAlt, price, featured, visible, image, photo };
 
     if (existing) {
-      await productsCollection().updateOne({ _id: existing._id }, { $set: fields });
+      await productsCollection().updateOne({ _id: existing._id }, {
+        // Left alone unless the admin changed it, so orders paid while the form was open still count.
+        $set: stockText === text(data, "stockBefore") ? fields : { ...fields, stock },
+      });
       const kept = [image.src, photo];
       await cleanUp([existing.image.src, existing.photo].filter((src) => !kept.includes(src)));
     } else {
-      await productsCollection().insertOne({ _id: await freeSlug(name), ...fields, createdAt: new Date() });
+      await productsCollection().insertOne({ _id: await freeSlug(name), ...fields, stock, createdAt: new Date() });
     }
   } catch (error) {
     console.error(error);

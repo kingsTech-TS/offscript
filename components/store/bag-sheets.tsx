@@ -16,9 +16,11 @@ import {
 } from "@/components/ui/sheet";
 import { formatPrice, type Product } from "@/lib/products";
 import { setQuantity, useStore } from "@/lib/store";
-import { AddToCartButton, WishlistButton } from "./product-actions";
+import { AddToCartButton, StockNote, WishlistButton } from "./product-actions";
 import { useProducts } from "./products-provider";
 
+/** The most of one beanie checkout accepts. */
+const MAX_QUANTITY = 99;
 const round = "rounded-full bg-card hover:bg-lime hover:text-forest";
 
 function Row({ product, children }: { product: Product; children: React.ReactNode }) {
@@ -36,7 +38,9 @@ function Row({ product, children }: { product: Product; children: React.ReactNod
       </SheetClose>
       <div className="min-w-0 flex-1">
         <p className="font-semibold">{product.name}</p>
-        <p className="text-sm text-muted-foreground">{formatPrice(product.price)}</p>
+        <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+          {formatPrice(product.price)} <StockNote product={product} />
+        </p>
         <div className="mt-1 flex items-center gap-1">{children}</div>
       </div>
     </li>
@@ -77,7 +81,7 @@ export function CartSheet() {
                   <Minus />
                 </Button>
                 <span className="w-6 text-center text-sm tabular-nums">{quantity}</span>
-                <Button variant="ghost" size="icon-sm" aria-label={`Add one ${product.name}`} onClick={() => setQuantity(product.slug, quantity + 1)}>
+                <Button variant="ghost" size="icon-sm" disabled={quantity >= (product.left ?? MAX_QUANTITY)} aria-label={`Add one ${product.name}`} onClick={() => setQuantity(product.slug, quantity + 1)}>
                   <Plus />
                 </Button>
                 <Button variant="ghost" size="icon-sm" className="ml-auto" aria-label={`Remove ${product.name} from cart`} onClick={() => setQuantity(product.slug, 0)}>

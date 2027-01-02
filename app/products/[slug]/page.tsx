@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { PageShell } from "@/components/store/page-shell";
-import { AddToCartButton, WishlistButton } from "@/components/store/product-actions";
+import { AddToCartButton, StockNote, WishlistButton } from "@/components/store/product-actions";
 import { getProduct, getProducts } from "@/lib/catalog";
 import { formatPrice } from "@/lib/products";
 
@@ -41,7 +41,9 @@ async function ProductDetails({ params }: Pick<PageProps<"/products/[slug]">, "p
           <ArrowLeft className="size-4" /> All beanies
         </Link>
         <h1 className="type-wide mt-6 text-5xl leading-none lg:text-7xl">{product.name}</h1>
-        <p className="mt-4 text-xl font-bold tabular-nums">{formatPrice(product.price)}</p>
+        <p className="mt-4 flex items-center gap-3 text-xl font-bold tabular-nums">
+          {formatPrice(product.price)} <StockNote product={product} />
+        </p>
         <p className="mt-4 max-w-md text-lg text-muted-foreground">{product.description}</p>
         <div className="mt-8 flex items-center gap-3">
           <AddToCartButton product={product} className="h-12 px-8" />

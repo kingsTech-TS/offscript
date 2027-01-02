@@ -68,8 +68,10 @@ export function toggleWishlist(slug: string) {
   });
 }
 
-/** Empties the cart after payment, but only the first time it sees an order. */
+/** Empties the cart after payment, but only the first time it sees an order. Returns whether it did. */
 export function clearCartFor(orderId: string) {
   const { wishlist, lastOrder } = read();
-  if (lastOrder !== orderId) write({ cart: {}, wishlist, lastOrder: orderId });
+  if (lastOrder === orderId) return false;
+  write({ cart: {}, wishlist, lastOrder: orderId });
+  return true;
 }

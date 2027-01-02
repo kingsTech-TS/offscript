@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { MAX_FEATURED, MAX_PRICE, type Product } from "@/lib/products";
+import { LOW_STOCK, MAX_FEATURED, MAX_PRICE, MAX_STOCK, type StockedProduct } from "@/lib/products";
 
 const MAX_SIDE = 1600;
 
@@ -62,7 +62,7 @@ function ImageField({ name, label, hint, current, required }: { name: string; la
 
 const field = "h-11 rounded-xl bg-card px-4";
 
-export function ProductForm({ product }: { product?: Product }) {
+export function ProductForm({ product }: { product?: StockedProduct }) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [pending, startTransition] = useTransition();
@@ -94,7 +94,7 @@ export function ProductForm({ product }: { product?: Product }) {
 
   return (
     <form onSubmit={onSubmit} onChange={() => setError("")} className="grid max-w-3xl gap-5">
-      <div className="grid gap-5 sm:grid-cols-[1fr_12rem]">
+      <div className="grid gap-5 sm:grid-cols-[1fr_11rem_11rem]">
         <label className="grid gap-1.5 text-sm font-medium">
           Name
           <Input className={field} name="name" defaultValue={product?.name} maxLength={60} required />
@@ -103,7 +103,15 @@ export function ProductForm({ product }: { product?: Product }) {
           Price (₦)
           <Input className={field} name="price" type="number" inputMode="decimal" min="1" max={MAX_PRICE} step="0.01" defaultValue={product?.price} required />
         </label>
+        <label className="grid gap-1.5 text-sm font-medium">
+          Quantity
+          <Input className={field} name="stock" type="number" inputMode="numeric" min="0" max={MAX_STOCK} step="1" placeholder="No limit" aria-describedby="stock-hint" defaultValue={product?.stock ?? ""} />
+        </label>
+        <input type="hidden" name="stockBefore" value={product?.stock ?? ""} />
       </div>
+      <p id="stock-hint" className="-mt-3 text-sm text-muted-foreground">
+        Each paid order lowers the quantity. Customers only see it when {LOW_STOCK} or fewer are left. Leave it empty to sell without a limit.
+      </p>
       <label className="grid gap-1.5 text-sm font-medium">
         Description
         <Textarea className="min-h-24 rounded-xl bg-card px-4 py-3" name="description" defaultValue={product?.description} maxLength={600} required />

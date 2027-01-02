@@ -8,7 +8,8 @@ import { DeleteProduct, ProductSwitch } from "@/components/admin/product-control
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { listProducts } from "@/lib/admin";
-import { formatPrice } from "@/lib/products";
+import { formatPrice, LOW_STOCK } from "@/lib/products";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Products" };
 
@@ -22,13 +23,14 @@ async function Products() {
           <TableRow>
             <TableHead>Beanie</TableHead>
             <TableHead className="text-right">Price</TableHead>
+            <TableHead className="text-right">Quantity</TableHead>
             <TableHead>In store</TableHead>
             <TableHead>Featured</TableHead>
             <TableHead className="text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          {products.map(({ slug, name, price, image, visible, featured }) => (
+          {products.map(({ slug, name, price, stock, image, visible, featured }) => (
             <TableRow key={slug}>
               <TableCell>
                 <div className="flex items-center gap-3">
@@ -37,6 +39,14 @@ async function Products() {
                 </div>
               </TableCell>
               <TableCell className="text-right tabular-nums">{formatPrice(price)}</TableCell>
+              <TableCell className="text-right tabular-nums">
+                {stock === null ? <span className="text-muted-foreground">No limit</span> : stock.toLocaleString("en-US")}
+                {stock !== null && stock <= LOW_STOCK && (
+                  <span className={cn("ml-2 rounded-full px-2 py-0.5 text-xs font-bold", stock ? "bg-lime text-forest" : "bg-primary text-primary-foreground")}>
+                    {stock ? "Low" : "Sold out"}
+                  </span>
+                )}
+              </TableCell>
               <TableCell>
                 <ProductSwitch slug={slug} flag="visible" on={visible} label={`Show ${name} in store`} />
               </TableCell>
