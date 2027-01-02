@@ -23,7 +23,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const initializeTransaction = (input: {
   email: string;
-  /** In the smallest unit of the currency, for example cents. */
+  /** In the smallest unit of the currency, for example kobo. */
   amount: number;
   currency: string;
   reference: string;

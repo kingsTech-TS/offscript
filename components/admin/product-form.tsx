@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { MAX_FEATURED, type Product } from "@/lib/products";
+import { MAX_FEATURED, MAX_PRICE, type Product } from "@/lib/products";
 
 const MAX_SIDE = 1600;
 
@@ -100,8 +100,8 @@ export function ProductForm({ product }: { product?: Product }) {
           <Input className={field} name="name" defaultValue={product?.name} maxLength={60} required />
         </label>
         <label className="grid gap-1.5 text-sm font-medium">
-          Price (USD)
-          <Input className={field} name="price" type="number" inputMode="decimal" min="1" max="100000" step="0.01" defaultValue={product?.price} required />
+          Price (₦)
+          <Input className={field} name="price" type="number" inputMode="decimal" min="1" max={MAX_PRICE} step="0.01" defaultValue={product?.price} required />
         </label>
       </div>
       <label className="grid gap-1.5 text-sm font-medium">

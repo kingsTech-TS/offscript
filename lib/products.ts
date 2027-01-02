@@ -14,5 +14,9 @@ export type Product = {
 
 export const MAX_FEATURED = 5;
 
+/** In naira. */
+export const MAX_PRICE = 10_000_000;
+
+/** Naira, with kobo only when there are any: ₦76,500 or ₦76,500.50. */
 export const formatPrice = (value: number) =>
-  `${value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`;
+  `₦${value.toLocaleString("en-NG", { minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 })}`;

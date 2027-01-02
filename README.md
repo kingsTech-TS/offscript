@@ -110,7 +110,7 @@ scripts/      Commands for admins and image uploads
 1. Add every environment variable to your host **before** building. Set `BETTER_AUTH_URL` to your real address and use your live Paystack key.
 2. In MongoDB Atlas, allow your host to connect under **Network Access**.
 3. In Paystack, set the webhook URL to `https://your-domain.com/api/paystack/webhook`. It records payments even if a customer closes the page early.
-4. Check that your Paystack account accepts USD. Prices are charged in USD, set by `CURRENCY` in `lib/orders.ts`.
+4. Check that your Paystack account accepts naira. Prices are charged in NGN, set by `CURRENCY` in `lib/orders.ts` and shown by `formatPrice` in `lib/products.ts`.
 5. Replace the placeholder figures ("500+" customers and "100%" handcrafted) in `components/store/hero.tsx`.
 
 ## Not included yet

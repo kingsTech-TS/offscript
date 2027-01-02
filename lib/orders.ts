@@ -5,7 +5,7 @@ import { verifyTransaction } from "./paystack";
 import type { Product } from "./products";
 
 /** The currency product prices are written in. */
-export const CURRENCY = "USD";
+export const CURRENCY = "NGN";
 
 export type Order = {
   /** Also the Paystack transaction reference. */
@@ -13,7 +13,7 @@ export type Order = {
   userId: string;
   email: string;
   lines: { slug: string; name: string; price: number; quantity: number }[];
-  /** In cents. */
+  /** In kobo. */
   amount: number;
   currency: string;
   status: "pending" | "paid";

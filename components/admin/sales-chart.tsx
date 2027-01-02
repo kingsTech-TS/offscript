@@ -45,7 +45,7 @@ export function SalesChart({ days }: { days: Day[] }) {
       >
         {ticks.map((tick) => (
           <div key={tick} className="absolute right-0 left-0 flex -translate-y-1/2 items-center gap-2" style={{ top: `${(1 - tick / top) * 88 + 4}%` }}>
-            <span className="w-10 text-right text-xs text-muted-foreground tabular-nums">{tick.toLocaleString("en-US")}</span>
+            <span className="w-10 text-right text-xs text-muted-foreground tabular-nums">{tick.toLocaleString("en-US", { notation: "compact" })}</span>
             <span className="h-px flex-1 bg-[#e4ebe6] dark:bg-border" />
           </div>
         ))}

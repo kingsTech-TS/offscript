@@ -34,7 +34,7 @@ async function Overview() {
       </div>
       <section className="rounded-2xl bg-card p-5">
         <h2 className="font-bold">Sales per day</h2>
-        <p className="mb-5 text-sm text-muted-foreground">Paid orders in USD over the last 30 days, by UTC date</p>
+        <p className="mb-5 text-sm text-muted-foreground">Paid orders in naira over the last 30 days, by UTC date</p>
         <SalesChart days={days} />
       </section>
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1.4fr_1fr]">

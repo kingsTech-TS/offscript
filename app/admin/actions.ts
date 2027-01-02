@@ -7,7 +7,7 @@ import { requireAdmin } from "@/lib/auth";
 import { ensureSeeded, PRODUCTS_TAG, productsCollection } from "@/lib/catalog";
 import { deleteImages, ImageError, uploadImage } from "@/lib/cloudinary.mjs";
 import { messagesCollection } from "@/lib/messages";
-import { MAX_FEATURED } from "@/lib/products";
+import { formatPrice, MAX_FEATURED, MAX_PRICE } from "@/lib/products";
 
 type Result = { error?: string };
 
@@ -44,8 +44,8 @@ export async function saveProduct(slug: string | null, data: FormData): Promise<
   if (!name || name.length > 60) return { error: "Enter a name of up to 60 characters." };
   if (!description || description.length > 600) return { error: "Enter a description of up to 600 characters." };
   if (!photoAlt || photoAlt.length > 200) return { error: "Describe the photo in up to 200 characters." };
-  if (!(price >= 1 && price <= 100_000) || Math.abs(price * 100 - Math.round(price * 100)) > 1e-6) {
-    return { error: "Enter a price of at least 1.00, with no more than two decimals." };
+  if (!(price >= 1 && price <= MAX_PRICE) || Math.abs(price * 100 - Math.round(price * 100)) > 1e-6) {
+    return { error: `Enter a price from ${formatPrice(1)} to ${formatPrice(MAX_PRICE)}, with no more than two decimals.` };
   }
 
   await ensureSeeded();
